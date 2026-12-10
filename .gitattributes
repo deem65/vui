@@ -1,0 +1,28 @@
+﻿# Normalize line endings
+* text=auto
+
+# Explicitly mark C++ source & header files for GitHub Linguist
+*.cpp linguist-language=C++
+*.cc  linguist-language=C++
+*.cxx linguist-language=C++
+*.h   linguist-language=C++
+*.hpp linguist-language=C++
+*.hxx linguist-language=C++
+*.inl linguist-language=C++
+
+# Exclude non-code, generated, and vendored files from Linguist stats
+*.sln linguist-vendored
+*.vcxproj linguist-vendored
+*.vcxproj.filters linguist-vendored
+*.vcxproj.user linguist-vendored
+*.props linguist-vendored
+*.targets linguist-vendored
+*.rc linguist-vendored
+*.aps linguist-vendored
+
+# Exclude common third-party or build folders if tracked
+external/** linguist-vendored
+third_party/** linguist-vendored
+vendor/** linguist-vendored
+vcpkg_installed/** linguist-vendored
+build/** linguist-generated
