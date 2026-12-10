@@ -9,6 +9,7 @@
 *.hpp linguist-language=C++
 *.hxx linguist-language=C++
 *.inl linguist-language=C++
+*.lua linguist-language=Lua linguist-detectable=true linguist-vendored=false
 
 # Exclude non-code, generated, and vendored files from Linguist stats
 *.sln linguist-vendored
