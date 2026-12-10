@@ -54,3 +54,22 @@ compile_commands.json
 CTestTestfile.cmake
 _deps
 CMakeSettings.json
+
+
+# Lua
+ui/lua.h
+ui/lauxlib.h
+ui/lualib.h
+ui/luaconf.h
+ui/lua.hpp
+
+# Nuklear
+ui/nuklear.h
+ui/nuklear_d3d11.h
+ui/nuklear_d3d11_pixel_shader.h
+ui/nuklear_d3d11_vertex_shader.h
+
+# VSX
+ui/ui.vcxproj
+ui/ui.vcxproj.fiters
+/vprot3.sln

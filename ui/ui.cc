@@ -153,7 +153,11 @@ void VUI::layout() {
             res_selected = nk_combo(ctx, resolutions, 4, res_selected, 25 * scale, nk_vec2(200, 150));
 
             nk_label(ctx, "Start/Stop", NK_TEXT_LEFT);
-            nk_button_label(ctx, "Start");
+            
+            if (nk_button_label(ctx, "Start")) {
+                cter << "< start triggered\n";
+                cter.flush();
+            }
 
             nk_style_button stop = ctx->style.button;
 
@@ -162,7 +166,8 @@ void VUI::layout() {
             stop.active = nk_style_item_color(nk_rgb(165, 55, 70));
 
             if (nk_button_label_styled(ctx, &stop, "Stop")) {
-
+                cter << "< stop triggered\n";
+                cter.flush();
             }
 
             nk_group_end(ctx);
@@ -209,12 +214,11 @@ void VUI::layout() {
                     cter << tinput << '\n';
                     cter.flush();
 
-                    if (cter)
-                        std::cout << "check";
+                    terminal.forward(terminal.parse(tinput));
+
                     tinput[0] = NULL;
                     strcat_s(tinput, sizeof(tinput), "> ");
                     edit.cursor = edit.sel_start = edit.sel_end = 2;
-
                 }
             }
             nk_style_pop_font(ctx);
@@ -227,4 +231,8 @@ void VUI::layout() {
 
 bool VUI::present() const {
     return !(swap_chain->Present(1, 0) < 0);
+}
+
+VTerminal* VUI::get_terminal() {
+    return &terminal;
 }

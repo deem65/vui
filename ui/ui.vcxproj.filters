@@ -18,7 +18,7 @@
     <ClCompile Include="main.cc">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="internal.c">
+    <ClCompile Include="impl.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="window.cc">
@@ -50,5 +50,25 @@
     <ClInclude Include="nuklear_d3d11_vertex_shader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="luaconf.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="lua.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="lualib.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="lauxlib.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="lua.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\scripts\terminal.lua">
+      <Filter>Source Files</Filter>
+    </None>
   </ItemGroup>
 </Project>

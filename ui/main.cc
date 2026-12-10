@@ -3,20 +3,26 @@
 int main() {
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
 
-    VSettings vs{};
-    vs.defualt();
+    VSettings settings{};
+    settings.defualt();
 
-    VWindow vw{};
-    if (!vw.init())
+    VWindow window{};
+    if (!window.init())
         return 1;
 
-    VUI ui{ vw.get_handle(), &vs};
+    VUI ui{ window.get_handle(), &settings};
     if (!ui.init())
         return 1;
 
-    cter << vs.system_prefix << "SUCCESS: UI" << std::endl;
-    vw.show();
-    cter << vs.system_prefix << "SUCCESS: Window" << std::endl;
+    cter << settings.system_prefix << "SUCCESS: UI" << std::endl;
+
+    if (!ui.get_terminal()->connect_lua())
+        return 1;
+    
+
+    cter << settings.system_prefix << "SUCCESS: Lua" << std::endl;
+    window.show();
+    cter << settings.system_prefix << "SUCCESS: Window" << std::endl;
 
     MSG msg{};
 

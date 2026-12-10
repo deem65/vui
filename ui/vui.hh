@@ -21,6 +21,7 @@ extern "C" {
 #include <vector>
 #include <string>
 #include <span>
+#include <array>
 
 #include <windows.h>
 #include <d3d11.h>
@@ -39,6 +40,13 @@ inline constexpr float scale = 1.5f;
 
 
 static LRESULT __stdcall window_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp);
+
+
+struct VPrompt {
+    int argc{};
+    std::vector<std::string> args{};
+    std::string cmd{};
+};
 
 
 struct VSettings {
@@ -75,6 +83,7 @@ private:
     bool init_class();
 };
 
+struct lua_State;
 
 class VTerminal : public std::stringbuf {
 public:
@@ -90,14 +99,20 @@ public:
 
     VTerminal& operator=(VTerminal&&) = delete;
 
-    ~VTerminal() override = default;
+    ~VTerminal();
 
     int sync() override;
 
-    static std::vector<std::string> parse(std::string input);
+    bool connect_lua();
+
+    bool forward(const VPrompt& tokens);
+
+    VPrompt parse(std::string input);
 
 private:
-    std::span<char> buffer;
+    std::string path{ "assets/scripts/terminal.lua" };
+    std::span<char> buffer{};
+    lua_State* L{};
 };
 
 
@@ -143,6 +158,8 @@ public:
     void layout();
 
     bool present() const;
+
+    VTerminal* get_terminal();
 
 private:
     char toutput[4096]{};
